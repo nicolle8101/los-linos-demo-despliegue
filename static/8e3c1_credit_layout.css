@@ -1,0 +1,108 @@
+
+/* 8E3C1_LAYOUT_CREDITO
+   Reorganizacion visual de Credito y SHAP.
+   Sin cambios en logica, permisos o datos.
+*/
+
+/* Evitar restricciones artificiales de anchura. */
+#tab-modelo > .model-panel {
+  max-width: none !important;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Al mostrar datos extensos, utilizar todo el ancho. */
+#tab-modelo:has(#pred-input-info:not(:empty)),
+#tab-modelo:has(#pred-result:not(:empty)),
+#tab-modelo:has(#saved-evaluation-result:not(:empty)) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Mantener los contenidos en cajas adaptables. */
+#tab-modelo .result-panel,
+#tab-modelo .shap-simple,
+#tab-modelo .credit-technical {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Dos grupos SHAP amplios cuando haya espacio. */
+#tab-modelo .shap-simple-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+#tab-modelo .shap-simple-group {
+  min-width: 0;
+  padding: 20px;
+}
+
+#tab-modelo .shap-simple-group h4 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#tab-modelo .shap-simple-factor {
+  margin: 17px 0;
+}
+
+#tab-modelo .shap-simple-factor strong {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#tab-modelo .shap-simple-factor small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#tab-modelo .shap-simple-track {
+  height: 11px;
+}
+
+/* Indicadores ordenados y adaptables. */
+#tab-modelo .reference-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+#tab-modelo .reference-metrics > div {
+  min-width: 0;
+}
+
+/* Advertencias legibles, sin ocultarlas. */
+#tab-modelo .reference-warning,
+#tab-modelo .human-decision-note,
+#tab-modelo .credit-reading-help {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Conservar desplazamiento del detalle SHAP completo. */
+#tab-modelo .shap-waterfall-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Pantallas medianas y pequenas. */
+@media (max-width: 1150px) {
+  #tab-modelo .shap-simple-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  #tab-modelo .reference-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #tab-modelo .shap-simple-group {
+    padding: 15px;
+  }
+}

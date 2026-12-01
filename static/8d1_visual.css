@@ -1,0 +1,121 @@
+
+/* FASE 8D.1 - PULIDO VISUAL AISLADO */
+
+/* Cliente: formulario y listado en filas completas. */
+#tab-clientes > .split:first-child {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 18px;
+}
+
+#tab-clientes #client-form {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 18px;
+}
+
+#tab-clientes #client-form > h2,
+#tab-clientes #client-form > .form-row,
+#tab-clientes #client-form > .micro {
+  grid-column: 1 / -1;
+}
+
+#tab-clientes #client-form > button {
+  grid-column: 1 / -1;
+  max-width: 260px;
+}
+
+#tab-clientes .table-wrap table {
+  table-layout: fixed;
+  min-width: 720px;
+}
+
+#tab-clientes .table-wrap th:nth-child(1) {width:28%}
+#tab-clientes .table-wrap th:nth-child(2) {width:23%}
+#tab-clientes .table-wrap th:nth-child(3) {width:11%}
+#tab-clientes .table-wrap th:nth-child(4) {width:38%}
+
+#tab-clientes #clients-body td {
+  min-width: 0 !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+#tab-clientes #clients-body td:last-child {
+  min-width: 0 !important;
+}
+
+#tab-clientes #clients-body .inline-link {
+  display: inline-block;
+  padding: 5px 3px;
+  white-space: normal;
+}
+
+#tab-clientes #clients-body .compact-menu {
+  margin-top: 5px;
+}
+
+/* Credito: aprovechar el ancho disponible. */
+#tab-modelo > .model-panel {
+  max-width: none;
+  width: 100%;
+  min-width: 0;
+}
+
+#tab-modelo .model-panel select {
+  max-width: 100%;
+}
+
+@media (min-width: 1180px) {
+  #tab-modelo {
+    display: grid;
+    grid-template-columns: minmax(0,1.3fr) minmax(310px,.9fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  #tab-modelo > .model-panel {
+    margin: 0;
+  }
+
+  #tab-modelo > #authorization-form,
+  #tab-modelo > #decision-audit-panel {
+    grid-column: 1 / -1;
+  }
+
+  #tab-modelo .credit-step-guide {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (min-width: 1560px) {
+  #tab-modelo .credit-step-guide {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 1179px) {
+  #tab-modelo > .model-panel {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  #tab-clientes #client-form {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #tab-clientes #client-form > * {
+    grid-column: 1 / -1;
+  }
+
+  #tab-clientes #client-form .form-row {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #tab-clientes #client-form > button {
+    width: 100%;
+    max-width: none;
+  }
+}

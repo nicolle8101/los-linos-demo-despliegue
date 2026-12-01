@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+artifacts/*.joblib
+*.csv
+.DS_Store
+
+# Fase 6F: nunca subir backups ni el histórico original por defecto
+respaldo*/
+*.joblib
+*.xlsx
+*.zip
+*.bak

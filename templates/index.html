@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <meta name="legacy-base" content="VERSIÓN 0.7R · Fase 7R · Candidata local · Modo local · Fase 7R">
+  <title>Los Linos · Gestión de la panadería</title>
+  <link rel="stylesheet" href="/static/styles.css?v=7R&amp;ui=8C2E2-20261130_000641">
+  <script defer src="/static/shap_waterfall.js?v=7R"></script>
+  <script defer src="/static/shap_simple.js?v=8C2C2-20261129_203850"></script>
+  <script defer src="/static/app.js?v=7R&amp;ui=8C2E2-20261130_000641"></script>
+  <link rel="stylesheet" href="/static/8d1_visual.css?v=8D1-1">
+  <link rel="stylesheet" href="/static/8e3c1_credit_layout.css?v=8E3C1-1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">LL</span><div><strong>LOS LINOS</strong><small>Gestión de la panadería</small></div></div>
+    <div class="user-menu"><button id="account-link" type="button" data-tab="mi-cuenta" class="ghost hidden">Mi cuenta</button><span id="session-label">Modo local · Fase 7R</span><button id="logout" class="ghost hidden">Cerrar sesión</button></div>
+  </header>
+  <main class="container">
+    <div id="notice" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" class="notice hidden"></div>
+    <section id="login-screen" class="login-layout">
+      <div class="hero"><span class="eyebrow">BIENVENIDO A LOS LINOS</span>
+        <h1>Tu panadería, organizada día a día.</h1>
+        <p>Consulta pedidos, registra cobros y revisa lo que necesita atención desde un solo lugar.</p>
+        <div class="hero-card"><span>✓ Pedidos y cobros</span><span>✓ Información de clientes</span><span>✓ Acceso según permisos</span></div>
+      </div>
+      <form id="login-form" class="panel login-panel" method="post" action="/api/auth/login">
+        <span class="eyebrow">ACCESO AL SISTEMA</span><h2>Iniciar sesión</h2>
+        <label>Usuario<input name="nombre_completo" required autocomplete="username" placeholder="Nombre configurado"></label>
+        <label>Contraseña<input name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña"></label>
+        <button type="submit" class="primary">Entrar al sistema</button>
+        <p class="micro">¿No tienes acceso? Solicita ayuda a la persona responsable de las cuentas.</p>
+      </form>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="mobile-nav-bar"><button id="mobile-nav-toggle" type="button" class="outline" aria-expanded="false" aria-controls="app-sidebar">☰ Menú de secciones</button><span>Gestión diaria</span></div>
+      <div class="app-shell">
+        <aside id="app-sidebar" class="app-sidebar" aria-label="Navegación de Los Linos">
+          <nav class="app-nav" aria-label="Secciones principales">
+            <div class="nav-section-title">TRABAJO DIARIO</div>
+<button type="button" data-tab="resumen" data-group="inicio" class="active"><span aria-hidden="true">⌂</span> Inicio</button>
+            <button type="button" data-tab="pedidos" data-group="pedidos"><span aria-hidden="true">▤</span> Pedidos</button>
+            <button type="button" data-tab="clientes" data-group="clientes"><span aria-hidden="true">♙</span> Clientes</button>
+            <div class="app-subnav" data-parent="clientes"><button type="button" data-tab="perfil" data-group="clientes">Situación del cliente</button><button type="button" data-tab="historial" data-group="clientes">Antecedentes de referencia</button></div>
+            <button type="button" data-tab="pagos" data-group="cobros"><span aria-hidden="true">▣</span> Cobros</button>
+            <button type="button" data-tab="modelo" data-group="credito"><span aria-hidden="true">◇</span> Evaluar crédito</button>
+            <button type="button" data-tab="olap" data-group="reportes"><span aria-hidden="true">▥</span> Reportes</button>
+            <!-- 8C2: SEPARACION DE AREAS -->
+<div class="nav-section-title nav-admin-title">GESTION Y CONFIGURACION</div>
+<button type="button" data-tab="usuarios" data-group="administracion" id="users-tab" class="hidden"><span aria-hidden="true">⚙</span> Administración</button>
+            <div class="app-subnav" data-parent="administracion"><button type="button" data-tab="auditoria" data-group="administracion" id="audit-tab" class="hidden">Actividad y excepciones</button></div>
+          </nav>
+          <div class="sidebar-help"><strong>¿Necesitas ayuda?</strong><p>Consulta primero el estado de cada pedido. Los detalles técnicos permanecen disponibles cuando los necesites.</p></div>
+        </aside>
+        <div class="app-content">
+          <div class="heading app-heading"><div><span class="eyebrow">GESTIÓN COMERCIAL</span><h1 id="current-page-title">Inicio</h1><p id="current-page-hint">Todo lo importante para el trabajo diario.</p></div></div>
+          <div id="environment-banner" class="environment-banner hidden" role="status" aria-live="polite"></div>
+      <section id="tab-mi-cuenta" class="tab hidden">
+        <div class="split">
+          <form id="own-login-form" class="panel">
+            <span class="eyebrow">ACCESO PERSONAL</span>
+            <h2>Modificar mi usuario</h2>
+            <p>Para confirmar tu identidad, escribe tu contraseña actual. El nuevo nombre se usará para iniciar sesión.</p>
+            <label>Nuevo nombre de acceso<input name="nombre_completo" minlength="3" maxlength="80" required autocomplete="username"></label>
+            <label>Contraseña actual<input type="password" name="contrasena_actual" required autocomplete="current-password"></label>
+            <button class="primary" type="submit">Actualizar nombre de acceso</button>
+          </form>
+          <form id="own-password-form" class="panel">
+            <span class="eyebrow">SEGURIDAD DE TU CUENTA</span>
+            <h2>Cambiar mi contraseña</h2>
+            <p>Usa una contraseña nueva de 12 a 128 caracteres. Las demás sesiones quedarán invalidadas.</p>
+            <label>Contraseña actual<input type="password" name="contrasena_actual" required autocomplete="current-password"></label>
+            <label>Nueva contraseña<input type="password" name="contrasena_nueva" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+            <button class="primary" type="submit">Cambiar contraseña</button>
+          </form>
+        </div>
+      </section>
+      <section id="tab-usuarios" class="tab hidden">
+        <div class="panel reference-panel">
+          <span class="eyebrow">GESTIÓN DEL PERSONAL</span>
+          <h2>Administración de usuarios</h2>
+          <p>Crea cuentas, asigna permisos, modifica nombres de acceso, desactiva o reactiva cuentas y restablece contraseñas. Las cuentas desactivadas no pueden iniciar sesión; se conserva su historial de auditoría.</p>
+          <div class="split">
+            <form id="user-create-form" class="panel">
+              <h3>Crear usuario</h3>
+              <label>Nombre de acceso<input name="nombre_completo" minlength="3" maxlength="80" required autocomplete="off" placeholder="Ej.: operador_tienda"></label>
+              <label>Rol<select name="rol_acceso"><option value="OPERADOR">OPERADOR</option><option value="PROPIETARIO">PROPIETARIO</option></select></label>
+              <button class="primary" type="submit">Crear cuenta</button>
+              <p class="micro">Se genera una contraseña aleatoria que se mostrará una sola vez. Entrégala en privado a la persona titular.</p>
+            </form>
+            <form id="user-edit-form" class="panel hidden">
+              <h3>Modificar cuenta <span id="user-edit-id"></span></h3>
+              <input type="hidden" name="id_usuario">
+              <label>Nombre de acceso<input name="nombre_completo" minlength="3" maxlength="80" required></label>
+              <label>Rol<select name="rol_acceso"><option value="OPERADOR">OPERADOR</option><option value="PROPIETARIO">PROPIETARIO</option></select></label>
+              <label>Estado<select name="estado_activo"><option value="true">Activa</option><option value="false">Desactivada</option></select></label>
+              <button type="submit" class="primary">Guardar cambios</button>
+              <button type="button" class="outline" id="user-edit-cancel">Cancelar</button>
+              <p class="micro">No se puede modificar la propia cuenta aquí ni eliminar al último propietario activo.</p>
+            </form>
+            <div id="user-edit-help" class="reference-note">Selecciona «Editar» en la tabla para modificar una cuenta.</div>
+          </div>
+          <div id="user-onetime-secret" class="onetime-secret hidden" role="status" aria-live="polite">
+            <strong>Contraseña temporal — mostrar una sola vez</strong>
+            <p id="user-onetime-note" class="micro"></p>
+            <code id="user-onetime-value"></code>
+            <button id="user-secret-hide" type="button" class="outline">Ocultar contraseña</button>
+            <p class="micro">Nunca se guarda en texto plano. La persona titular debe cambiarla en «Mi cuenta».</p>
+          </div>
+        </div>
+        <div class="panel reference-panel">
+          <div class="inline-title"><h2>Cuentas registradas</h2><button id="users-refresh" type="button" class="outline">Actualizar</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="users-body"><tr><td colspan="5">Sin consultar.</td></tr></tbody></table></div>
+          <p class="micro">Desactivar sustituye a eliminar: permite conservar quién registró una evaluación, un pedido o una decisión anterior. Al cambiar contraseña, usuario o rol se invalidan las sesiones previas.</p>
+        </div>
+      </section>
+      <section id="tab-resumen" class="tab">
+        <div class="home-intro"><div><span class="eyebrow">RESUMEN DEL DÍA</span><h2>¿Qué necesitas hacer hoy?</h2><p>Consulta los registros y continúa con la próxima tarea.</p></div><button type="button" class="primary" data-quick-tab="pedidos" data-quick-focus="order-client">+ Registrar pedido</button></div>
+        <div class="kpis"><div class="kpi"><span>Clientes registrados</span><strong id="k-clientes">—</strong></div><div class="kpi"><span>Pedidos registrados</span><strong id="k-pedidos">—</strong></div><div class="kpi"><span>Saldo registrado pendiente</span><strong id="k-saldo">—</strong></div><div class="kpi"><span>Fechas de pago pasadas</span><strong id="k-morosidad">—</strong></div></div>
+        <div class="home-columns">
+          <div class="panel home-tasks"><div class="inline-title"><h2>Para revisar</h2><span class="counter">Según registros internos</span></div><div id="home-tasks" aria-live="polite">Cargando tareas...</div><p class="micro">La fecha de vencimiento registrada no acredita por sí sola mora contractual ni entrega física.</p></div>
+          <div class="panel home-actions"><h2>Acciones rápidas</h2><div class="home-action-list">
+            <button type="button" class="quick-button" data-quick-tab="pedidos" data-quick-focus="order-client"><strong>+ Nuevo pedido</strong><small>Cliente, cantidad y reparto</small></button>
+            <button type="button" class="quick-button" data-quick-tab="pagos" data-quick-focus="payment-order"><strong>Registrar pago</strong><small>Revisa el saldo antes de confirmar</small></button>
+            <button type="button" class="quick-button" data-quick-tab="clientes" data-quick-focus="client-search"><strong>Buscar cliente</strong><small>Datos y condiciones de cobro</small></button>
+            <button type="button" class="quick-button" data-quick-tab="modelo" data-quick-focus="pred-order"><strong>Evaluar crédito</strong><small>Requiere antecedentes suficientes</small></button>
+          </div></div></div>
+        <div class="home-info"><button class="outline" id="refresh">Actualizar información</button><details><summary>¿De dónde salen estos indicadores?</summary><p>Son registros operativos del sistema: solicitudes, saldos registrados y fechas pactadas. No son ventas verificadas, despachos confirmados ni morosidad contractual. Los reportes de evaluaciones tienen un alcance distinto.</p></details></div>
+      </section>
+      <section id="tab-clientes" class="tab hidden">
+        <div class="split">
+          <form id="client-form" class="panel"><h2>Registrar cliente</h2>
+            <label>Nombre comercial<input name="nombre_comercial" required maxlength="160" placeholder="Nombre del cliente"></label>
+            <label>Segmento<select name="segmento_b2b"><option>Bodega</option><option>Colegio</option><option>Fabrica</option><option>Jugueria</option></select></label>
+            <label>Modalidad de cobro<select name="modalidad_cobro"><option>Diario_Yape</option><option>Diario_10am_Efectivo</option><option>Semanal_Sabado_Yape</option><option>Mensual_Boleta</option></select></label>
+            <div class="form-row"><label>Tarifa por pan (S/)<input type="number" step="0.01" min="0.01" name="tarifa_unitaria" placeholder="Ej.: 0.25" required></label><label>Límite de crédito (S/)<input type="number" step="0.01" min="0.01" name="linea_credito_max" placeholder="Ej.: 200.00" required></label></div>
+            <p class="micro" id="client-price-help" aria-live="polite">Tarifa = precio de un pan. Línea de crédito = límite de financiamiento, no precio.</p>
+            <label>Antigüedad (meses)<input type="number" min="0" max="1200" name="antiguedad_meses" value="0" required></label>
+            <button class="primary">Guardar cliente</button>
+          </form>
+          <div class="panel"><div class="inline-title"><h2>Clientes registrados</h2><span id="client-count" class="counter">—</span></div>
+            <div class="client-filters"><label>Buscar<input type="search" id="client-search" placeholder="ID o nombre comercial"></label><label>Estado<select id="client-filter-status"><option value="todos">Todos</option><option value="activos">Activos</option><option value="inactivos">Inactivos</option></select></label></div>
+            <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Condiciones</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="clients-body"></tbody></table></div>
+            <p class="micro">Desactivar bloquea pedidos y evaluaciones nuevos, pero conserva historial y permite cobrar deudas pendientes. Solo el propietario puede editar, desactivar o reactivar.</p>
+          </div>
+        </div>
+        <form id="client-edit-form" class="panel client-admin-form hidden">
+          <span class="eyebrow">EDITAR CLIENTE · SOLO PROPIETARIO</span><h2 id="client-edit-title">Editar cliente</h2>
+          <input type="hidden" name="id_cliente">
+          <label>Nombre comercial<input name="nombre_comercial" required maxlength="160" minlength="2"></label>
+          <div class="form-row"><label>Segmento<select name="segmento_b2b"><option>Bodega</option><option>Colegio</option><option>Fabrica</option><option>Jugueria</option></select></label>
+          <label>Modalidad de cobro<select name="modalidad_cobro"><option>Diario_Yape</option><option>Diario_10am_Efectivo</option><option>Semanal_Sabado_Yape</option><option>Mensual_Boleta</option></select></label></div>
+          <div class="form-row"><label>Tarifa por pan (S/)<input type="number" name="tarifa_unitaria" min="0.01" step="0.01" required></label><label>Línea de crédito (S/)<input type="number" name="linea_credito_max" min="0.01" step="0.01" required></label></div>
+          <label>Antigüedad (meses)<input type="number" name="antiguedad_meses" min="0" max="1200" step="1" required></label>
+          <p class="micro">No recalcula ni modifica importes de pedidos existentes. Una tarifa anterior no documentada puede bloquear evaluaciones antiguas: no inventaremos tarifas históricas.</p>
+          <div class="actions"><button class="primary" type="submit">Guardar cambios</button><button type="button" class="outline" id="client-edit-cancel">Cancelar</button></div>
+        </form>
+        <form id="client-status-form" class="panel client-admin-form hidden">
+          <span class="eyebrow">CAMBIAR ESTADO DEL CLIENTE</span><h2 id="client-status-title">Cambiar estado del cliente</h2>
+          <input type="hidden" name="id_cliente"><input type="hidden" name="estado_activo">
+          <p id="client-status-help">Esta operación conserva todos los pedidos, pagos y evaluaciones.</p>
+          <label>Motivo de la decisión<input name="motivo" minlength="10" maxlength="80" required placeholder="Explica el motivo en al menos 10 caracteres"></label>
+          <div class="actions"><button class="primary" type="submit" id="client-status-submit">Confirmar estado</button><button type="button" class="outline" id="client-status-cancel">Cancelar</button></div>
+        </form>
+      </section>
+      <section id="tab-perfil" class="tab hidden">
+        <div class="panel reference-panel">
+          <span class="eyebrow">CONDICIONES COMERCIALES Y SALDOS</span>
+          <h2>Perfil crediticio del cliente</h2>
+          <span class="eyebrow">PROCEDENCIA DE INDICADORES · REVISIÓN DE VENCIMIENTOS</span>
+          <p>El perfil separa solicitudes registradas, despachos confirmados administrativamente y pedidos antiguos sin constancia. <strong>No presupone que un pedido registrado haya sido entregado.</strong> El historial Excel de 2024–2025 es una referencia independiente, nunca un pago confirmado. La matriz de procedencia identifica qué valores son registros internos y cuáles se calcularon; la verificación externa de pagos y entregas sigue pendiente.</p>
+          <div class="reference-controls">
+            <label>Cliente comercial<select id="profile-client"><option value="">Selecciona un cliente</option></select></label>
+            <button class="outline" type="button" id="profile-consult">Consultar perfil</button>
+            <button class="outline" type="button" id="profile-due-review">Revisar vencimientos</button>
+          </div>
+          <div id="profile-info" aria-live="polite">Selecciona un cliente para consultar su situación actual.</div>
+          <div id="profile-due-review-info" aria-live="polite"></div>
+        </div>
+        <div class="panel reference-panel">
+          <div class="inline-title"><h2>Pedidos y pagos registrados</h2><span class="counter">Estado operativo visible</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Vencimiento</th><th>Importe</th><th>Abonado</th><th>Saldo</th><th>Despacho</th><th>Cobranza</th><th>Días atraso</th></tr></thead>
+          <tbody id="profile-orders-body"><tr><td colspan="8">Selecciona un cliente.</td></tr></tbody></table></div>
+        </div>
+      </section>
+      <section id="tab-historial" class="tab hidden">
+        <div class="panel reference-panel">
+          <span class="eyebrow">HISTORIAL DE REFERENCIA · 2024–2025</span>
+          <h2>Antecedentes B2B por cliente</h2>
+          <p>Los registros proceden del consolidado histórico. Se consultan desde una base separada: <strong>no son pedidos, pagos ni saldos actuales</strong> del sistema.</p>
+          <div id="hist-status" class="model-state" role="status">Consultando disponibilidad del historial...</div>
+          <div class="reference-controls">
+            <label>Cliente comercial<select id="hist-client" required><option value="">Selecciona un cliente</option></select></label>
+            <button id="hist-consult" class="outline" type="button">Consultar historial</button>
+          </div>
+          <div id="hist-summary" aria-live="polite"></div>
+          <div id="hist-operational" class="reference-note" aria-live="polite"></div>
+        </div>
+        <div class="panel reference-panel">
+          <div class="inline-title"><h2>Operaciones del conjunto histórico</h2><span id="hist-count" class="counter">—</span></div>
+          <div class="table-wrap"><table><thead><tr>
+            <th>Fecha</th><th>Código</th><th>Panes</th><th>Tarifa histórica</th>
+            <th>Saldo previo histórico</th><th>Atraso previo</th><th>Vuelta histórica</th><th>Detalle</th>
+          </tr></thead><tbody id="hist-body"><tr><td colspan="8">Selecciona un cliente para consultar su historial.</td></tr></tbody></table></div>
+          <div class="reference-pager"><button class="outline" id="hist-prev" type="button" disabled>Anterior</button><span id="hist-page" class="counter">—</span><button class="outline" id="hist-next" type="button" disabled>Siguiente</button></div>
+        </div>
+        <div class="panel reference-panel hidden" id="hist-detail-panel">
+          <span class="eyebrow">REVISIÓN DE VARIABLES DEL MODELO</span>
+          <h2 id="hist-detail-title">Operación histórica</h2>
+          <div class="reference-note"><strong>Importante:</strong> una explicación retrospectiva puede corresponder a datos utilizados para entrenar el modelo. No demuestra precisión independiente, no predice una operación actual y no modifica decisiones crediticias.</div>
+          <div id="hist-input-info" aria-live="polite"></div>
+          <button class="primary" id="hist-explain" type="button" disabled>Analizar historial de referencia</button>
+          <div id="hist-result" class="result-panel" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="tab-pedidos" class="tab hidden">
+        <div class="split">
+          <form id="order-form" class="panel"><h2>Registrar pedido</h2>
+            <label>Cliente<select name="id_cliente" id="order-client" required></select></label>
+            <label>Vuelta de reparto<select name="id_vuelta" id="order-route" required></select></label>
+            <div class="form-row"><label>Fecha despacho<input type="date" name="fecha_despacho" required></label><label>Fecha vencimiento<input type="date" name="fecha_vencimiento" required></label></div>
+            <label>Cantidad de panes<input type="number" name="cantidad_panes" min="1" step="1" required></label>
+            <details id="order-agreement-inline" class="reference-note hidden order-advanced"><summary>Condiciones de cobro (opcional)</summary>
+
+              <p class="micro">Solo el propietario puede consignar lo acordado al registrar este pedido. Si no hay evidencia suficiente, deja la modalidad sin seleccionar: NO se copiará automáticamente la ficha del cliente.</p>
+              <label>Modalidad acordada<select name="modalidad_acordada">
+                <option value="">Sin declaración</option>
+                <option value="Diario_Yape">Diario · Yape</option>
+                <option value="Diario_10am_Efectivo">Diario · efectivo</option>
+                <option value="Semanal_Sabado_Yape">Semanal · sábado/Yape</option>
+                <option value="Mensual_Boleta">Mensual · boleta</option>
+              </select></label>
+              <label>Origen declarado<select name="fuente_acuerdo">
+                <option value="">Seleccionar fuente si se declara</option>
+                <option value="ACUERDO_VERBAL">Acuerdo verbal referido</option>
+                <option value="DOCUMENTO_REFERIDO">Documento citado (no adjunto)</option>
+                <option value="INSTRUCCION_INTERNA">Instrucción interna</option>
+              </select></label>
+              <label>Referencia interna del acuerdo<input name="referencia_acuerdo" maxlength="160" placeholder="Ej.: Confirmado verbalmente por propietario (sin comprobante)"></label>
+              <p class="micro">La declaración no valida externamente la fecha ni acredita recepción, cobro o mora contractual.</p>
+            </details>
+            <p class="micro" id="order-amount-preview" aria-live="polite">Selecciona un cliente y una cantidad para ver el importe antes de guardar.</p>
+            <p class="micro">El importe definitivo lo calcula el servidor: cantidad × tarifa del cliente. La línea de crédito NO es la tarifa ni el importe. El pedido aún no implica aprobación automática del crédito.</p>
+            <button class="primary">Registrar pedido</button>
+          </form>
+          <div class="panel"><h2>Pedidos recientes</h2><p class="micro">Un pedido registrado no confirma que se haya entregado. Los pedidos antiguos que requieren verificación permanecen en solo lectura.</p><!-- 8C2B: FICHAS COMERCIALES DE PEDIDOS -->
+            <div class="order-browser">
+              <label for="order-search-simple" class="order-search-label">Buscar pedido</label>
+              <input type="search" id="order-search-simple" placeholder="Número de pedido o nombre del cliente" autocomplete="off">
+              <p id="order-visible-count" class="order-visible-count" role="status" aria-live="polite"></p>
+              <div id="orders-body" class="order-cards" role="list" aria-label="Pedidos recientes"></div>
+            </div></div>
+        </div>
+        <div class="split order-admin-section">
+          <form id="order-edit-form" class="panel hidden">
+            <span class="eyebrow">EDITAR PEDIDO · SOLO PROPIETARIO</span><h2 id="order-edit-title">Modificar pedido</h2>
+            <input type="hidden" name="id_pedido">
+            <label>Vuelta de reparto<select name="id_vuelta" id="order-edit-route" required></select></label>
+            <div class="form-row"><label>Fecha de despacho programada<input type="date" name="fecha_despacho" required></label><label>Vencimiento<input type="date" name="fecha_vencimiento" required></label></div>
+            <label>Cantidad de panes<input type="number" name="cantidad_panes" min="1" max="1000000" step="1" required></label>
+            <p id="order-edit-preview" class="micro"></p>
+            <label>Motivo de la corrección<input name="motivo" minlength="10" maxlength="100" required placeholder="Describe el error corregido"></label>
+            <p class="micro">Solo pedidos REGISTRADOS, sin pagos ni evaluaciones. Se guarda el antes y después para auditoría. No se reescriben facturas ni pagos anteriores.</p>
+            <div class="actions"><button type="submit" class="primary">Guardar corrección</button><button id="order-edit-cancel" type="button" class="outline">Cerrar</button></div>
+          </form>
+          <form id="order-agreement-form" class="panel hidden">
+            <span class="eyebrow">GESTIÓN EXCLUSIVA DEL PROPIETARIO</span>
+            <h2 id="order-agreement-title">Documentar acuerdo de cobro</h2>
+            <input type="hidden" name="id_pedido">
+            <p class="micro">Una anotación posterior queda fechada como posterior, incluso para pedidos históricos. No modifica importes, fechas de vencimiento ni pagos. No es evidencia externa conciliada.</p>
+            <label>Modalidad acordada<select name="modalidad_acordada" required>
+              <option value="">Selecciona la modalidad declarada</option>
+              <option value="Diario_Yape">Diario · Yape</option>
+              <option value="Diario_10am_Efectivo">Diario · efectivo</option>
+              <option value="Semanal_Sabado_Yape">Semanal · sábado/Yape</option>
+              <option value="Mensual_Boleta">Mensual · boleta</option>
+            </select></label>
+            <label>Fuente de la declaración<select name="fuente_acuerdo" required>
+              <option value="">Selecciona la fuente</option>
+              <option value="ACUERDO_VERBAL">Acuerdo verbal referido</option>
+              <option value="DOCUMENTO_REFERIDO">Documento citado (no adjunto)</option>
+              <option value="INSTRUCCION_INTERNA">Instrucción interna</option>
+            </select></label>
+            <label>Referencia o justificación documentada<input name="referencia_acuerdo" minlength="10" maxlength="160" required placeholder="Indica qué dato permite realizar esta anotación"></label>
+            <div class="actions"><button type="submit" class="primary">Guardar declaración</button><button id="order-agreement-cancel" type="button" class="outline">Cerrar</button></div>
+          </form>
+          <form id="order-status-form" class="panel hidden">
+            <span class="eyebrow">DECISIÓN DEL PROPIETARIO</span><h2 id="order-status-title">Estado del pedido</h2>
+            <input type="hidden" name="id_pedido"><input type="hidden" name="accion">
+            <p id="order-status-help" class="micro"></p>
+            <label>Justificación<input name="motivo" minlength="10" maxlength="100" required placeholder="Motivo verificable de la decisión"></label>
+            <label id="order-manual-label" class="hidden"><input type="checkbox" name="sin_evaluacion_confirmada"> Confirmo expresamente despacho manual SIN evaluación crediticia</label>
+            <div class="actions"><button type="submit" class="primary" id="order-status-submit">Confirmar decisión</button><button type="button" class="outline" id="order-status-cancel">Cerrar</button></div>
+          </form>
+        </div>
+        <div class="panel hidden" id="order-detail-panel"><div class="inline-title"><h2 id="order-detail-title">Detalle del pedido</h2><button type="button" class="outline" id="order-detail-close">Cerrar detalle</button></div><div id="order-detail-body" aria-live="polite"></div></div>
+      </section>
+      <section id="tab-pagos" class="tab hidden">
+        <div class="split">
+          <form id="payment-form" class="panel"><h2>Registrar pago</h2>
+            <label>Pedido<select name="id_pedido" id="payment-order" required></select></label>
+            <div id="payment-context" class="payment-context" role="status" aria-live="polite">
+              Selecciona un pedido para consultar el cliente y el saldo registrado.
+            </div>
+            <label>Monto pagado (S/)<input type="number" name="monto_pagado_soles" step="0.01" min="0.01" required></label>
+            <label>Medio de pago<select name="medio_pago"><option>Yape</option><option>Efectivo</option><option>Boleta fisica</option></select></label>
+            <p class="micro">Se permiten pagos parciales. Revisa pedido, importe y medio en la confirmación antes de registrar. Si falla la conexión, consulta el historial antes de reintentar.</p>
+            <button class="primary" type="submit">Revisar y registrar pago</button>
+          </form>
+          <div class="panel"><h2>Pagos registrados</h2>
+            <p class="micro">Se conservan los pagos rectificados/anulados. Sólo los VIGENTES afectan el saldo. No equivale a un reintegro físico.</p>
+            <div class="payment-list-tools">
+              <label for="payment-search-simple">Buscar en pagos registrados</label>
+              <input id="payment-search-simple" type="search" autocomplete="off" placeholder="Ej.: 7, pedido 3 o nombre del cliente">
+              <span id="payment-visible-count" class="counter" role="status" aria-live="polite"></span>
+            <p class="micro">Un número busca el pago exacto. Para buscar por pedido, escribe «pedido 3».</p>
+            </div>
+            <div id="payments-body" class="payment-card-list" aria-label="Pagos registrados"></div>
+          </div>
+        </div>
+        <form id="payment-adjust-form" class="panel hidden">
+          <span class="eyebrow">CORRECCIÓN DE PAGOS · SOLO PROPIETARIO</span>
+          <h2 id="payment-adjust-title">Corregir cobranza</h2>
+          <input name="id_pago" type="hidden"><input name="accion" type="hidden">
+          <p class="micro" id="payment-adjust-info"></p>
+          <div id="payment-replacement-fields" class="split">
+            <label>Importe corregido (S/)<input name="monto_pagado_soles" type="number" step="0.01" min="0.01" max="9999999999.99"></label>
+            <label>Medio corregido<select name="medio_pago"><option>Yape</option><option>Efectivo</option><option>Boleta fisica</option></select></label>
+          </div>
+          <label>Motivo verificable<input name="motivo" type="text" minlength="10" maxlength="160" required placeholder="Describir el error registrado"></label>
+          <p class="micro">La anulación conserva el importe y medio originales. La rectificación genera un nuevo pago enlazado. No se inventa una fecha histórica de recepción ni se realiza devolución de dinero.</p>
+          <div class="actions"><button type="submit" class="primary" id="payment-adjust-submit">Confirmar corrección</button>
+            <button type="button" class="outline" id="payment-adjust-close">Cerrar</button></div>
+        </form>
+      </section>
+      <section id="tab-modelo" class="tab hidden">
+        <div class="panel model-panel">
+          <span class="eyebrow">ASISTENCIA CREDITICIA</span>
+          <h2>Evaluar un pedido</h2>
+          <p>Revisa la situación del pedido antes de tomar una decisión. El resultado orienta, pero no autoriza un despacho automáticamente.</p>
+          <!-- 8C2C1: GUIA DE EVALUACION CREDITICIA -->
+          <div class="credit-step-guide" aria-label="Tres pasos para consultar una evaluación">
+            <div><span class="credit-step-num" aria-hidden="true">1</span><span><strong>Elige el pedido</strong><small>Selecciona el pedido que deseas revisar.</small></span></div>
+            <div><span class="credit-step-num" aria-hidden="true">2</span><span><strong>Revisa los datos</strong><small>El sistema comprobará si hay información suficiente para evaluarlo.</small></span></div>
+            <div><span class="credit-step-num" aria-hidden="true">3</span><span><strong>Consulta el riesgo</strong><small>Evalúa el pedido cuando se habilite el botón y revisa la explicación.</small></span></div>
+          </div>
+          <div class="model-state" id="model-state">Consultando dependencias...</div>
+          <label>Pedido a evaluar<select id="pred-order" required></select></label>
+          <p id="pred-context" class="context-note" role="status">Selecciona un pedido. Este diagnóstico es independiente de las evaluaciones ya guardadas.</p>
+          <div class="actions"><button class="outline" id="pred-preview" type="button">Revisar datos del pedido</button><button class="primary" id="pred-submit" type="button" disabled>Evaluar pedido</button></div>
+          <div id="pred-result" class="result-panel" aria-live="polite"></div>
+          <div id="pred-input-info" class="result-panel" aria-live="polite"></div>
+          <details class="credit-reading-help">
+            <summary>¿Cómo entender el resultado y los factores de riesgo?</summary>
+            <div class="credit-reading-inner">
+              <p><strong>Porcentaje estimado:</strong> es la probabilidad calculada por el modelo con los datos disponibles, no confirma que el cliente incumplirá.</p>
+              <p><strong>Factores de riesgo (SHAP):</strong> muestran qué datos empujaron la estimación hacia arriba o abajo para ese pedido. No demuestran una relación de causa y efecto.</p>
+              <p><strong>Decisión comercial:</strong> el propietario debe revisar los antecedentes y aplicar las reglas vigentes. La predicción no aprueba automáticamente un crédito ni confirma un despacho.</p>
+              <p>La explicación matemática completa permanece disponible en el resultado de cada evaluación.</p>
+            </div>
+          </details>
+          <p class="micro">Prototipo académico. Las reglas de cálculo del historial deben cotejarse con OE1; la predicción es orientativa y no sustituye la decisión humana.</p>
+        </div>
+        <div class="panel model-panel">
+          <div class="inline-title"><h2>Evaluaciones guardadas</h2><span class="counter">Versiones registradas</span></div>
+          <p class="micro">Abre una evaluación ya guardada sin cambiar ni validar el diagnóstico del pedido seleccionado arriba. Las reproducciones retrospectivas del Excel no aparecen aquí.</p>
+          <div id="evaluations-body" class="evaluation-card-list" role="list" aria-label="Evaluaciones guardadas">
+            <p class="evaluation-card-empty">Todavía no se han consultado evaluaciones.</p>
+          </div>
+          <div id="saved-evaluation-result" class="result-panel saved-eval-box" aria-live="polite"></div>
+          <div id="reeval-panel" class="reference-warning hidden">
+            <h3>Reevaluación supervisada</h3>
+            <p>Solo el propietario. Se crea una versión nueva si cambiaron las 15 variables y el pedido sigue REGISTRADO y sin cobros. La predicción, SHAP y decisión anteriores permanecen intactos.</p>
+            <form id="reeval-form">
+              <input type="hidden" id="reeval-eval-id">
+              <label>Motivo de la reevaluación (10–80 caracteres)
+                <input id="reeval-reason" type="text" minlength="10" maxlength="80" required placeholder="Ej.: actualización del acuerdo o historial crediticio">
+              </label>
+              <button type="submit" class="outline">Confirmar nueva evaluación</button>
+            </form>
+          </div>
+        </div>
+        <form id="authorization-form" class="panel hidden">
+          <h2>Revisión del propietario</h2>
+          <p>Solo el propietario puede decidir sobre riesgo alto. Una autorización excepcional requiere comprobar de nuevo los antecedentes y la línea de crédito. No confirma el despacho físico.</p>
+          <div class="reference-warning" id="auth-review-message" role="status">Comprobando el estado actual del crédito...</div>
+          <div class="credit-owner-steps" aria-label="Cómo registrar una decisión">
+            <strong>Antes de decidir</strong>
+            <ol>
+              <li>Comprueba el pedido y el resultado de la revisión actual.</li>
+              <li>Lee los motivos si una opción está bloqueada.</li>
+              <li>Selecciona una decisión permitida y escribe un motivo verificable.</li>
+            </ol>
+          </div>
+          <p id="auth-review-help" class="credit-owner-guidance" role="status" aria-live="polite">La opción disponible se determinará después de verificar las condiciones actuales.</p>
+          <input type="hidden" id="auth-eval-id">
+          <label>Decisión<select id="auth-decision"><option value="RECHAZAR">Rechazar</option><option value="AUTORIZAR">Autorizar excepcionalmente</option></select></label>
+          <label>Justificación registrada en auditoría<input id="auth-reason" required minlength="10" maxlength="65" placeholder="Motivo de la decisión"></label>
+          <button type="submit" class="primary" id="auth-submit" disabled>Registrar decisión</button>
+        </form>
+        <div id="decision-audit-panel" class="panel hidden">
+          <h2>Auditoría de decisiones crediticias</h2>
+          <p class="micro">Registro de resoluciones del propietario; una autorización no es evidencia de despacho ni modifica el historial Excel.</p>
+          <div id="decision-audit-list">No hay decisiones registradas.</div>
+        </div>
+      </section>
+      <section id="tab-olap" class="tab hidden">
+        <div class="panel reference-panel">
+          <span class="eyebrow">SEGUIMIENTO DE EVALUACIONES</span>
+          <h2>Reportes de evaluaciones</h2>
+          <p>Indicadores derivados exclusivamente de evaluaciones operativas guardadas por Stacking y SHAP. <strong>No son indicadores de ventas totales, cobranzas actuales ni de las 3,200 operaciones históricas.</strong></p>
+
+          <!-- 8C2E1: GUIA AMIGABLE DE REPORTES -->
+          <div class="ll-report-guide" aria-label="Guía de lectura de reportes">
+            <div class="ll-report-guide-item">
+              <strong>¿Qué muestran estos reportes?</strong>
+              <p>Resumen de las evaluaciones crediticias guardadas en el sistema y sus resultados estimados.</p>
+            </div>
+            <div class="ll-report-guide-item">
+              <strong>¿Qué no representan?</strong>
+              <p>No son el total de ventas, los cobros actuales ni una confirmación de incumplimiento de los clientes.</p>
+            </div>
+            <div class="ll-report-guide-item">
+              <strong>¿Para qué sirven?</strong>
+              <p>Ayudan al propietario a revisar tendencias de las evaluaciones y decidir qué casos necesitan mayor atención.</p>
+            </div>
+          </div>
+          <details class="ll-report-origin">
+            <summary>¿De dónde salen los datos de esta pantalla?</summary>
+            <p>Los indicadores proceden de evaluaciones operativas registradas por el sistema predictivo. El historial de referencia, las ventas y las cobranzas son conjuntos de informaci?n diferentes.</p>
+            <p>Una categoría de riesgo es una estimación del modelo, no una prueba de atraso ni una decisión comercial definitiva.</p>
+          </details>
+          <div id="olap-state" class="model-state" role="status">Consultando estado de los reportes...</div>
+          <div id="olap-metrics" class="reference-metrics" aria-live="polite"></div><p class="ll-olap-help">Estas cifras describen evaluaciones guardadas, no ventas ni cobros totales.</p>
+          <div class="reference-controls">
+            <button id="olap-refresh" type="button" class="outline">Consultar datos de reportes</button>
+          </div>
+
+
+        </div>
+        <div class="panel reference-panel">
+          <h2>Distribución de evaluaciones</h2>
+          <!-- 8C2E2: INDICADORES Y GRAFICOS CLAROS --><p class="ll-olap-help">Los porcentajes comparan evaluaciones dentro de cada gráfico. No son probabilidades individuales de incumplimiento.</p><div class="olap-grid">
+            <div class="ll-olap-chart"><h3>Por riesgo</h3><p class="ll-olap-chart-help">Distribución por riesgo estimado, no por atrasos comprobados.</p><div id="olap-risk"></div></div>
+            <div class="ll-olap-chart"><h3>Por segmento comercial</h3><p class="ll-olap-chart-help">Evaluaciones agrupadas por segmento; no cuenta clientes únicos.</p><div id="olap-segments"></div></div>
+            <div class="ll-olap-chart"><h3>Por vuelta real</h3><p class="ll-olap-chart-help">Evaluaciones por vuelta registrada; no confirma entregas.</p><div id="olap-routes"></div></div>
+            <div class="ll-olap-chart"><h3>Por mes de evaluación</h3><p class="ll-olap-chart-help">Mes de evaluación; no corresponde al vencimiento del pedido.</p><div id="olap-months"></div></div>
+          </div>
+          <p class="micro">Monto evaluado no significa monto desembolsado. El saldo previo corresponde al corte de cada evaluación; no es la cartera actual. Las dimensiones sin fuente guardan marcadores «NO_REGISTRADO» y plazo de gracia -1 (desconocido), nunca datos inventados.</p>
+        </div>
+      </section>
+      <section id="tab-auditoria" class="tab hidden">
+
+        <!-- 8C2: ADMINISTRACION AVANZADA -->
+        <div class="reference-controls"
+             id="admin-subsections"
+             role="group"
+             aria-label="Opciones de administración">
+          <button type="button"
+                  class="outline"
+                  id="admin-show-activity"
+                  aria-pressed="true">
+            Registro de actividad
+          </button>
+          <button type="button"
+                  class="outline"
+                  id="admin-show-advanced"
+                  aria-pressed="false">
+            Opciones avanzadas
+          </button>
+        </div>
+        <div id="admin-advanced-view"
+             class="panel reference-panel hidden">
+          <span class="eyebrow">GESTIÓN Y CONFIGURACIÓN</span>
+          <h2>Opciones avanzadas</h2>
+          <p>Herramientas de mantenimiento de los reportes.
+          Su uso corresponde al propietario autorizado.</p>
+          <details class="advanced-disclosure" id="olap-advanced-report-tools">
+            <summary>Herramientas avanzadas de reportes</summary>
+
+            <div class="reference-controls">
+              <button id="olap-preview" type="button" class="outline">Diagnosticar ETL</button>
+              <button id="olap-sync" type="button" class="primary" style="width:auto" disabled>Sincronizar OLTP → OLAP</button>
+            </div>
+
+            <p class="micro">Solo PROPIETARIO puede ejecutar el ETL manual. La sincronización automática es opcional (AUTO_ETL_ENABLED=1) y se activa después de guardar pagos, ajustes, evaluaciones y decisiones. Cada ejecución reconstruye las 7 tablas OLAP en una transacción; no elimina pedidos, clientes, pagos, evaluaciones ni datos de referencia. Registra la ejecución en auditoría.</p>
+            <div id="olap-etl-result" class="reference-note hidden" aria-live="polite"></div>
+          </details>
+        </div>
+
+        <div class="panel reference-panel">
+          <span class="eyebrow">REGISTRO DE ACTIVIDAD</span>
+          <h2>Auditoría y métricas de evaluación</h2>
+          <p>Consulta de acciones realmente registradas en el sistema: clientes, pedidos, cobros, evaluaciones, decisiones y ETL. Acceso exclusivo del propietario. Las reproducciones históricas no se guardaron aquí.</p>
+          <div id="audit-status" class="model-state" role="status">Selecciona filtros para consultar la auditoría.</div>
+          <div class="reference-metrics" id="audit-metrics" aria-live="polite"></div>
+          <div class="audit-filters">
+            <label>Desde (fecha local)<input type="date" id="audit-from"></label>
+            <label>Hasta (fecha local)<input type="date" id="audit-to"></label>
+            <label>Tipo de acción<select id="audit-action"><option value="">Todas las acciones</option></select></label>
+            <label>ID de usuario (opcional)<input type="number" id="audit-user" min="1" step="1" placeholder="Todos"></label>
+          </div>
+          <div class="reference-controls">
+            <button type="button" class="outline" id="audit-apply">Consultar registros</button>
+            <button type="button" class="outline" id="audit-csv">Exportar CSV</button>
+            <button type="button" class="outline" id="audit-json">Exportar JSON</button>
+          </div>
+          <p class="micro">Los archivos exportados contienen datos internos y justificaciones del propietario: consérvalos en un lugar privado. Cada exportación admite como máximo 2,000 eventos; filtra por fecha o acción si hay más. La consulta y descarga no crean nuevas entradas en auditoría.</p>
+        </div>
+        <div class="panel reference-panel" id="audit-exceptions-panel">
+          <span class="eyebrow">REVISIÓN DE REGLAS COMERCIALES</span>
+          <h2>Excepciones comerciales por revisar</h2>
+          <p>Consulta de solo lectura para el propietario. Identifica situaciones que merecen revisión, sin cancelar pedidos, modificar pagos ni alterar predicciones. Un cobro anticipado o un despacho manual documentado no constituyen por sí mismos una irregularidad.</p>
+          <div class="reference-controls">
+            <label>Prioridad
+              <select id="audit-exception-priority">
+                <option value="TODAS">Todas</option><option value="ALTA">Alta</option>
+                <option value="REVISION">Revisión</option><option value="INFORMATIVA">Informativa</option>
+              </select>
+            </label>
+            <button type="button" class="outline" id="audit-exceptions-load">Revisar excepciones</button>
+          </div>
+          <div id="audit-exception-status" class="model-state" role="status">Consulta las condiciones comerciales que requieren revisión.</div>
+          <div class="reference-metrics" id="audit-exception-metrics" aria-live="polite"></div>
+          <div class="table-wrap"><table><thead><tr>
+            <th>Pedido / cliente</th><th>Estado / saldo</th><th>Prioridad</th><th>Motivos de revisión</th>
+          </tr></thead><tbody id="audit-exception-body"><tr><td colspan="4">Todavía no se han consultado excepciones.</td></tr></tbody></table></div>
+          <div class="reference-pager"><button type="button" class="outline" id="audit-exception-prev" disabled>Anterior</button>
+            <span class="counter" id="audit-exception-page">—</span>
+            <button type="button" class="outline" id="audit-exception-next" disabled>Siguiente</button></div>
+          <p class="micro">La bandeja revisa hasta 300 pedidos recientes; si hay más, lo indicará expresamente. Las prioridades son operativas, no una clasificación de fraude. No constituye evidencia de entrega, morosidad ni incumplimiento contractual.</p>
+        </div>
+        <div class="panel reference-panel">
+          <span class="eyebrow">INFORMACIÓN TÉCNICA</span>
+          <h2>Ciclo de decisión crediticia — evidencia auditable</h2>
+          <p>Se diferencia el tiempo del motor Stacking + SHAP del tiempo transcurrido entre
+            <strong>el registro del pedido</strong> y la decisión. Una aprobación automática no es
+            una autorización humana; las evaluaciones de riesgo alto pendientes no tienen decisión final.</p>
+          <div id="audit-cycle-status" class="model-state" role="status">Consulta los ciclos registrados.</div>
+          <div id="audit-cycle-metrics" class="reference-metrics" aria-live="polite"></div>
+          <div class="reference-controls"><button type="button" id="audit-cycles-load" class="outline">Consultar ciclos</button></div>
+          <div class="table-wrap"><table><thead><tr>
+            <th>Evaluación / pedido</th><th>Estado</th><th>Tipo de decisión</th><th>Registro → decisión</th><th>Evaluación → decisión humana</th><th>Motor IA</th><th>Detalle</th>
+          </tr></thead><tbody id="audit-cycle-body"><tr><td colspan="7">Todavía no se han consultado ciclos.</td></tr></tbody></table></div>
+          <div class="reference-pager"><button type="button" class="outline" id="audit-cycle-prev" disabled>Anterior</button><span class="counter" id="audit-cycle-page">—</span><button type="button" class="outline" id="audit-cycle-next" disabled>Siguiente</button></div>
+          <div id="audit-cycle-detail" class="model-state hidden" role="status" aria-live="polite"></div>
+          <p class="micro">Las duraciones proceden de marcas de auditoría registradas en el sistema, no del inicio del formulario ni de una entrega física. Una ausencia de evidencia se muestra como «No verificable» y no como cero. La auditoría sigue siendo una tabla modificable y no constituye prueba forense.</p>
+        </div>
+        <div class="panel reference-panel">
+          <div class="inline-title"><h2>Registro de acciones</h2><span class="counter" id="audit-count">—</span></div>
+          <div class="table-wrap"><table><thead><tr>
+            <th>ID</th><th>Fecha/hora</th><th>Actor</th><th>Tipo</th><th>Entidad</th><th>Detalle</th>
+          </tr></thead><tbody id="audit-body"><tr><td colspan="6">No se han consultado registros.</td></tr></tbody></table></div>
+          <div class="reference-pager"><button type="button" class="outline" id="audit-prev" disabled>Anterior</button><span class="counter" id="audit-page">—</span><button type="button" class="outline" id="audit-next" disabled>Siguiente</button></div>
+          <p class="micro">Los tiempos provienen de la auditoría de predicciones operativas (redondeados a 0.01 s). No representan la precisión predictiva del modelo. La tabla de auditoría no es inmutable ni garantiza integridad forense.</p>
+        </div>
+      </section>
+        </div><!-- app-content -->
+      </div><!-- app-shell -->
+    </section>
+  </main>
+  <footer>Los Linos · Prototipo académico de demostración · 2026</footer>
+
+<!-- 8C2E3: REPORTES AMIGABLES AISLADOS -->
+<script src="/static/olap_friendly_8c2e3.js?v=8D1-1-1" defer></script>
+</body>
+</html>

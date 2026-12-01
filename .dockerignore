@@ -1,0 +1,23 @@
+# Impedir que secretos, datos y respaldos se incluyan por accidente en el build.
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.xlsx
+*.csv
+*.zip
+*.joblib
+**/*.joblib
+respaldo*/
+los_linos_*respaldo*/
+tests/
+.pytest_cache/
