@@ -10,4 +10,4 @@ COPY static ./static
 COPY scripts ./scripts
 COPY artifacts ./artifacts
 EXPOSE 10000
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]
+CMD ["sh", "-c", "python scripts/download_private_models.py && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]

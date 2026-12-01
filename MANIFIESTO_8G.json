@@ -143,8 +143,8 @@
     },
     {
       "ruta": "Dockerfile",
-      "bytes": 475,
-      "sha256": "000cc4ef7e5190b5b8379a35c2e40cfc64feaba594a97103ef18ef234a515380"
+      "bytes": 525,
+      "sha256": "690a03c987f48e38d142e17ae488a099073ae7ead1a1a01d9e93bad56c5f5d55"
     },
     {
       "ruta": "requirements-ml.txt",
@@ -420,6 +420,16 @@
       "ruta": "templates/index.html",
       "bytes": 52222,
       "sha256": "dd1438b6d07c33c934ceb2a496416d23c9c9cfe1594a27775c1549554711a01f"
+    },
+    {
+      "ruta": "artifacts/model_sha256.json",
+      "bytes": 223,
+      "sha256": "b300b82e4f2aded050687d90f223350ecb8736182d46eade7a54ed41d42a4ea2"
+    },
+    {
+      "ruta": "scripts/download_private_models.py",
+      "bytes": 3316,
+      "sha256": "62293f7d4fe18c59f7f1b9d6a543854a234687edf55e10d837a843f707c764ab"
     }
   ]
 }
