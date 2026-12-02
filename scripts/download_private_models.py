@@ -63,7 +63,7 @@ def main():
 
         url = (
             f"https://{PROJECT}.supabase.co"
-            f"/storage/v1/object/authenticated/{BUCKET}/{name}"
+            f"/storage/v1/object/{BUCKET}/{name}"
         )
 
         request = Request(
