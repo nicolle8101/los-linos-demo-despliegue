@@ -428,8 +428,8 @@
     },
     {
       "ruta": "scripts/download_private_models.py",
-      "bytes": 3316,
-      "sha256": "62293f7d4fe18c59f7f1b9d6a543854a234687edf55e10d837a843f707c764ab"
+      "bytes": 3302,
+      "sha256": "5b6e4603cec1259acb876b8c446abd8285e516b07adbb0e4b9ad006023660e39"
     }
   ]
 }
